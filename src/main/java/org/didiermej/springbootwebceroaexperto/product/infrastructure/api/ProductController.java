@@ -1,5 +1,6 @@
 package org.didiermej.springbootwebceroaexperto.product.infrastructure.api;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.didiermej.springbootwebceroaexperto.common.mediator.Mediator;
 import org.didiermej.springbootwebceroaexperto.product.application.command.create.CreateProductRequest;
@@ -47,7 +48,7 @@ public class ProductController implements ProductApi {
     }
 
     @PostMapping
-    public ResponseEntity<Void> saveProduct(@RequestBody ProductDto productDto) {
+    public ResponseEntity<Void> saveProduct(@RequestBody @Valid ProductDto productDto) {
 
         CreateProductRequest request = productMapper.mapToCreateProductRequest(productDto);
 
@@ -57,7 +58,7 @@ public class ProductController implements ProductApi {
     }
 
     @PutMapping("")
-    public ResponseEntity<Void> updateProduct(@RequestBody ProductDto productDto) {
+    public ResponseEntity<Void> updateProduct(@RequestBody @Valid ProductDto productDto) {
 
         UpdateProductRequest request = productMapper.mapToUpdateProductRequest(productDto);
 
