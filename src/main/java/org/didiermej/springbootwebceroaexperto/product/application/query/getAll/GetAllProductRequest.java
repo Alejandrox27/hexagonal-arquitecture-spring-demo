@@ -7,7 +7,5 @@ import org.didiermej.springbootwebceroaexperto.common.mediator.Request;
 import org.didiermej.springbootwebceroaexperto.product.application.query.getById.GetProductByIdResponse;
 
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
 public class GetAllProductRequest implements Request<GetAllProductResponse> {
 }

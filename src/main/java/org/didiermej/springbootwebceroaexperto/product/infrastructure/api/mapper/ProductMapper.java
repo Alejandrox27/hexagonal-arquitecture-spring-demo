@@ -3,7 +3,9 @@ package org.didiermej.springbootwebceroaexperto.product.infrastructure.api.mappe
 import org.didiermej.springbootwebceroaexperto.product.application.command.create.CreateProductRequest;
 import org.didiermej.springbootwebceroaexperto.product.application.command.update.UpdateProductRequest;
 import org.didiermej.springbootwebceroaexperto.product.domain.entity.Product;
+import org.didiermej.springbootwebceroaexperto.product.infrastructure.api.dto.CreateProductDto;
 import org.didiermej.springbootwebceroaexperto.product.infrastructure.api.dto.ProductDto;
+import org.didiermej.springbootwebceroaexperto.product.infrastructure.api.dto.UpdateProductDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 import org.mapstruct.ReportingPolicy;
@@ -12,9 +14,9 @@ import org.mapstruct.ReportingPolicy;
 // si hay una serie de atributos que no funcionan.
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface ProductMapper {
-    CreateProductRequest mapToCreateProductRequest(ProductDto productDto);
+    CreateProductRequest mapToCreateProductRequest(CreateProductDto createProductDto);
 
-    UpdateProductRequest mapToUpdateProductRequest(ProductDto productDto);
+    UpdateProductRequest mapToUpdateProductRequest(UpdateProductDto updateProductDto);
 
     ProductDto mapToProduct(Product product);
 }

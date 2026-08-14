@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.didiermej.springbootwebceroaexperto.common.mediator.Request;
+import org.springframework.web.multipart.MultipartFile;
 
 @Data
 @AllArgsConstructor
@@ -14,6 +15,6 @@ public class CreateProductRequest implements Request<Void> {
     private String name;
     private String description;
     private Double price;
-    private String image;
+    private MultipartFile file;
 
 }
