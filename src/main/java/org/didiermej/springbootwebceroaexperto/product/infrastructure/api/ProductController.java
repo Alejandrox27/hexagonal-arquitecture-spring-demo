@@ -3,6 +3,10 @@ package org.didiermej.springbootwebceroaexperto.product.infrastructure.api;
 import lombok.RequiredArgsConstructor;
 import org.didiermej.springbootwebceroaexperto.common.mediator.Mediator;
 import org.didiermej.springbootwebceroaexperto.product.application.command.create.CreateProductRequest;
+import org.didiermej.springbootwebceroaexperto.product.application.command.delete.DeleteProductRequest;
+import org.didiermej.springbootwebceroaexperto.product.application.command.update.UpdateProductRequest;
+import org.didiermej.springbootwebceroaexperto.product.application.query.getAll.GetAllProductRequest;
+import org.didiermej.springbootwebceroaexperto.product.application.query.getAll.GetAllProductResponse;
 import org.didiermej.springbootwebceroaexperto.product.application.query.getById.GetProductByIdRequest;
 import org.didiermej.springbootwebceroaexperto.product.application.query.getById.GetProductByIdResponse;
 import org.didiermej.springbootwebceroaexperto.product.domain.Product;
@@ -25,7 +29,11 @@ public class ProductController implements ProductApi {
 
     @GetMapping
     public ResponseEntity<List<ProductDto>> getAllProducts(@RequestParam("pageSize") String pageSize) {
-        return ResponseEntity.ok(null);
+        GetAllProductResponse response = mediator.dispatch(new GetAllProductRequest());
+
+        List<ProductDto> productDtos = response.getProducts().stream().map(productMapper::mapToProduct).toList();
+
+        return ResponseEntity.ok(productDtos);
     }
 
     @GetMapping("/{id}")
@@ -51,11 +59,17 @@ public class ProductController implements ProductApi {
     @PutMapping("")
     public ResponseEntity<Void> updateProduct(@RequestBody ProductDto productDto) {
 
+        UpdateProductRequest request = productMapper.mapToUpdateProductRequest(productDto);
+
+        mediator.dispatch(request);
+
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
+        mediator.dispatch(new DeleteProductRequest(id));
+
         return ResponseEntity.noContent().build();
     }
 

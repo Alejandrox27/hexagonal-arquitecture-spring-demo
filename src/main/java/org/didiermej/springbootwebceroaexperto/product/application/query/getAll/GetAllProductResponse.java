@@ -14,6 +14,6 @@ import java.util.List;
 @NoArgsConstructor
 public class GetAllProductResponse {
 
-    private List<Product> product;
+    private List<Product> products;
 
 }
