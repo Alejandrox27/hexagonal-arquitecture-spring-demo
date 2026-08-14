@@ -1,4 +1,4 @@
-package org.didiermej.springbootwebceroaexperto.product.domain;
+package org.didiermej.springbootwebceroaexperto.product.domain.entity;
 
 import lombok.Builder;
 import lombok.Data;

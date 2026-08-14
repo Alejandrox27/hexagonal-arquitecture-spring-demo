@@ -2,9 +2,7 @@ package org.didiermej.springbootwebceroaexperto.product.application.command.dele
 
 import lombok.RequiredArgsConstructor;
 import org.didiermej.springbootwebceroaexperto.common.mediator.RequestHandler;
-import org.didiermej.springbootwebceroaexperto.product.application.command.create.CreateProductRequest;
-import org.didiermej.springbootwebceroaexperto.product.domain.Product;
-import org.didiermej.springbootwebceroaexperto.product.domain.ProductRepository;
+import org.didiermej.springbootwebceroaexperto.product.domain.port.ProductRepository;
 import org.springframework.stereotype.Service;
 
 @Service

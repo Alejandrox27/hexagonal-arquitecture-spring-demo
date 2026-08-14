@@ -2,8 +2,9 @@ package org.didiermej.springbootwebceroaexperto.product.application.query.getByI
 
 import lombok.RequiredArgsConstructor;
 import org.didiermej.springbootwebceroaexperto.common.mediator.RequestHandler;
-import org.didiermej.springbootwebceroaexperto.product.domain.Product;
-import org.didiermej.springbootwebceroaexperto.product.domain.ProductRepository;
+import org.didiermej.springbootwebceroaexperto.product.domain.entity.Product;
+import org.didiermej.springbootwebceroaexperto.product.domain.exception.ProductNotFoundException;
+import org.didiermej.springbootwebceroaexperto.product.domain.port.ProductRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,8 +17,7 @@ public class GetProductByIdHandler implements RequestHandler<GetProductByIdReque
     public GetProductByIdResponse handle(GetProductByIdRequest request) {
 
         Product product = productRepository.findById(request.getId())
-                .orElseThrow(() -> new IllegalArgumentException("Product not found"));
-
+                .orElseThrow(() -> new ProductNotFoundException(request.getId()));
         return new GetProductByIdResponse(product);
     }
 

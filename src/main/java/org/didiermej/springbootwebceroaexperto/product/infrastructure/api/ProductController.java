@@ -10,7 +10,6 @@ import org.didiermej.springbootwebceroaexperto.product.application.query.getAll.
 import org.didiermej.springbootwebceroaexperto.product.application.query.getAll.GetAllProductResponse;
 import org.didiermej.springbootwebceroaexperto.product.application.query.getById.GetProductByIdRequest;
 import org.didiermej.springbootwebceroaexperto.product.application.query.getById.GetProductByIdResponse;
-import org.didiermej.springbootwebceroaexperto.product.domain.Product;
 import org.didiermej.springbootwebceroaexperto.product.infrastructure.api.dto.ProductDto;
 import org.didiermej.springbootwebceroaexperto.product.infrastructure.api.mapper.ProductMapper;
 import org.springframework.http.ResponseEntity;

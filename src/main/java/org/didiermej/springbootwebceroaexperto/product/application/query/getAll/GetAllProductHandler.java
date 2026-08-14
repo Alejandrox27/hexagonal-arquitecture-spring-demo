@@ -2,10 +2,8 @@ package org.didiermej.springbootwebceroaexperto.product.application.query.getAll
 
 import lombok.RequiredArgsConstructor;
 import org.didiermej.springbootwebceroaexperto.common.mediator.RequestHandler;
-import org.didiermej.springbootwebceroaexperto.product.application.query.getById.GetProductByIdRequest;
-import org.didiermej.springbootwebceroaexperto.product.application.query.getById.GetProductByIdResponse;
-import org.didiermej.springbootwebceroaexperto.product.domain.Product;
-import org.didiermej.springbootwebceroaexperto.product.domain.ProductRepository;
+import org.didiermej.springbootwebceroaexperto.product.domain.entity.Product;
+import org.didiermej.springbootwebceroaexperto.product.domain.port.ProductRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

@@ -2,7 +2,7 @@ package org.didiermej.springbootwebceroaexperto.product.infrastructure.api.mappe
 
 import org.didiermej.springbootwebceroaexperto.product.application.command.create.CreateProductRequest;
 import org.didiermej.springbootwebceroaexperto.product.application.command.update.UpdateProductRequest;
-import org.didiermej.springbootwebceroaexperto.product.domain.Product;
+import org.didiermej.springbootwebceroaexperto.product.domain.entity.Product;
 import org.didiermej.springbootwebceroaexperto.product.infrastructure.api.dto.ProductDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;

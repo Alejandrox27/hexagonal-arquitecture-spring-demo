@@ -1,4 +1,6 @@
-package org.didiermej.springbootwebceroaexperto.product.domain;
+package org.didiermej.springbootwebceroaexperto.product.domain.port;
+
+import org.didiermej.springbootwebceroaexperto.product.domain.entity.Product;
 
 import java.util.List;
 import java.util.Optional;

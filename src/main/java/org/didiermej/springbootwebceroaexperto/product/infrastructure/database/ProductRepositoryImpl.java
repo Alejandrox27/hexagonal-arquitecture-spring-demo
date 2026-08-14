@@ -1,8 +1,8 @@
 package org.didiermej.springbootwebceroaexperto.product.infrastructure.database;
 
 import lombok.RequiredArgsConstructor;
-import org.didiermej.springbootwebceroaexperto.product.domain.Product;
-import org.didiermej.springbootwebceroaexperto.product.domain.ProductRepository;
+import org.didiermej.springbootwebceroaexperto.product.domain.entity.Product;
+import org.didiermej.springbootwebceroaexperto.product.domain.port.ProductRepository;
 import org.didiermej.springbootwebceroaexperto.product.infrastructure.database.entity.ProductEntity;
 import org.didiermej.springbootwebceroaexperto.product.infrastructure.database.mapper.ProductEntityMapper;
 import org.springframework.stereotype.Repository;
