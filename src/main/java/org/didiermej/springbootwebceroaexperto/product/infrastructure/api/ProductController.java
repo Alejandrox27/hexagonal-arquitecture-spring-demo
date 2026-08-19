@@ -72,7 +72,7 @@ public class ProductController implements ProductApi {
     public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
         mediator.dispatchAsync(new DeleteProductRequest(id));
 
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.accepted().build();
     }
 
 }
