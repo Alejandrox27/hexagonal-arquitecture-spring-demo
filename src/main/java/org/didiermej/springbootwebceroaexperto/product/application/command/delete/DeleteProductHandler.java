@@ -1,10 +1,12 @@
 package org.didiermej.springbootwebceroaexperto.product.application.command.delete;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.didiermej.springbootwebceroaexperto.common.mediator.RequestHandler;
 import org.didiermej.springbootwebceroaexperto.product.domain.port.ProductRepository;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class DeleteProductHandler implements RequestHandler<DeleteProductRequest, Void> {
@@ -13,6 +15,8 @@ public class DeleteProductHandler implements RequestHandler<DeleteProductRequest
 
     @Override
     public Void handle(DeleteProductRequest request) {
+        log.info("Deleting product with id {}", request.getId());
+
         System.out.println("Eliminando producto con id " + request.getId() + " ...");
 
         try {
@@ -22,7 +26,7 @@ public class DeleteProductHandler implements RequestHandler<DeleteProductRequest
         }
         productRepository.deleteById(request.getId());
 
-        System.out.println("Producto con id " + request.getId() + " eliminado");
+        log.info("Deleted product with id {}", request.getId());
 
         return null;
     }

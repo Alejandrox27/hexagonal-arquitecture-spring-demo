@@ -2,6 +2,7 @@ package org.didiermej.springbootwebceroaexperto.product.infrastructure.api;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.didiermej.springbootwebceroaexperto.common.mediator.Mediator;
 import org.didiermej.springbootwebceroaexperto.product.application.command.create.CreateProductRequest;
 import org.didiermej.springbootwebceroaexperto.product.application.command.delete.DeleteProductRequest;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import java.net.URI;
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/v1/products")
 @RequiredArgsConstructor
@@ -31,9 +33,14 @@ public class ProductController implements ProductApi {
 
     @GetMapping
     public ResponseEntity<List<ProductDto>> getAllProducts() {
+        log.info("Getting all products");
+
         GetAllProductResponse response = mediator.dispatch(new GetAllProductRequest());
 
         List<ProductDto> productDtos = response.getProducts().stream().map(productMapper::mapToProduct).toList();
+
+        log.info("Found {} products", productDtos.size());
+
 
         return ResponseEntity.ok(productDtos);
     }
@@ -41,9 +48,13 @@ public class ProductController implements ProductApi {
     @GetMapping("/{id}")
     public ResponseEntity<ProductDto> getProductById(@PathVariable Long id) {
 
+        log.info("Getting product by id {}", id);
+
         GetProductByIdResponse response = mediator.dispatch(new GetProductByIdRequest(id));
 
         ProductDto productDto = productMapper.mapToProduct(response.getProduct());
+
+        log.info("Found product with id {}", id);
 
         return ResponseEntity.ok(productDto);
     }
@@ -51,9 +62,13 @@ public class ProductController implements ProductApi {
     @PostMapping
     public ResponseEntity<Void> saveProduct(@ModelAttribute @Valid CreateProductDto createProductDto) {
 
+        log.info("Saving product with id {}", createProductDto.getId());
+
         CreateProductRequest request = productMapper.mapToCreateProductRequest(createProductDto);
 
         mediator.dispatch(request);
+
+        log.info("Saved product with id {}", createProductDto.getId());
 
         return ResponseEntity.created(URI.create("api/v1/products/".concat(createProductDto.getId().toString()))).build();
     }
@@ -61,17 +76,25 @@ public class ProductController implements ProductApi {
     @PutMapping("")
     public ResponseEntity<Void> updateProduct(@ModelAttribute @Valid UpdateProductDto updateProductDto) {
 
+        log.info("Updating product with id {}", updateProductDto.getId());
+
         UpdateProductRequest request = productMapper.mapToUpdateProductRequest(updateProductDto);
 
         mediator.dispatch(request);
+
+        log.info("Updated product with id {}", updateProductDto.getId());
+
 
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
+        log.info("Deleting product with id {}", id);
+
         mediator.dispatchAsync(new DeleteProductRequest(id));
 
+        log.info("Product deleted with id {}", id);
         return ResponseEntity.accepted().build();
     }
 

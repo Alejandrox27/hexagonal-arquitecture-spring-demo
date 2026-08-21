@@ -2,6 +2,7 @@ package org.didiermej.springbootwebceroaexperto.product.application.command.crea
 
 import ch.qos.logback.core.util.StringUtil;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.didiermej.springbootwebceroaexperto.common.mediator.RequestHandler;
 import org.didiermej.springbootwebceroaexperto.common.util.FileUtils;
 import org.didiermej.springbootwebceroaexperto.product.domain.entity.Product;
@@ -19,6 +20,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.Objects;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CreateProductHandler implements RequestHandler<CreateProductRequest, Void> {
@@ -28,6 +30,8 @@ public class CreateProductHandler implements RequestHandler<CreateProductRequest
 
     @Override
     public Void handle(CreateProductRequest request) {
+        log.info("Creating product with id: {}", request.getId());
+
         String uniqueFileName = fileUtils.saveProductImage(request.getFile());
 
         Product product = Product.builder()
@@ -39,6 +43,8 @@ public class CreateProductHandler implements RequestHandler<CreateProductRequest
                 .build();
 
         productRepository.upsert(product);
+
+        log.info("Created product with id {}", request.getId());
 
         return null;
     }
